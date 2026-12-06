@@ -22,7 +22,7 @@ This is a solution to the [Contact form challenge on Frontend Mentor](https://ww
 
 ## Overview
 
-A contact form with names, email, a query type, a message and a consent checkbox. It checks every field on submit and ties each error to its field for screen readers. A valid submit shows a success toast, which screen readers announce too. Built as part of Frontend Mentor's Introduction to web accessibility path and checked against WCAG 2.2 AA.
+A contact form that checks every field on submit, ties each error to its field for screen readers, and announces a success toast once everything is valid. It asks for names, email, a query type, a message and consent. Built as part of Frontend Mentor's Introduction to web accessibility path and checked against WCAG 2.2 AA.
 
 ### The challenge
 
@@ -45,7 +45,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Contact form on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/contact-form](https://github.com/Avi-E-Koenig/contact-form)
 - Live Site URL: [avi-e-koenig.github.io/contact-form](https://avi-e-koenig.github.io/contact-form/)
 
