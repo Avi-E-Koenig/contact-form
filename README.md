@@ -39,9 +39,9 @@ Users should be able to:
 
 ### Screenshot
 
-![The form at desktop width after an empty submit with a malformed email: every field shows its error in red](./screenshot.jpg)
+![The form at desktop width after an empty submit with a malformed email: every field shows its error in red](./screenshots/desktop-error-state.jpg)
 
-<img src="./screenshot-mobile.jpg" alt="The form on a 375px phone with the 'Message Sent!' toast at the top" width="375">
+<img src="./screenshots/mobile-success-toast.jpg" alt="The form on a 375px phone with the 'Message Sent!' toast at the top" width="375">
 
 ### Links
 
