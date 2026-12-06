@@ -1,0 +1,140 @@
+@use "tokens" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// First and last name: stacked on mobile, side by side from tablet
+.form__row {
+  display: grid;
+  gap: 1.5rem 1rem;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+// Fieldsets ignore flex gap on their legend, so the group spaces itself
+.field--group {
+  display: block;
+  padding: 0;
+  border: 0;
+
+  .field__label {
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+}
+
+.field__label {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.required {
+  color: $green-600;
+}
+
+// Figma draws the 1px border inside the 51px box, so the padding gives it back
+.field__input {
+  width: 100%;
+  padding: calc(0.75rem - 1px) calc(1.5rem - 1px);
+  border: 1px solid $grey-500;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background-color: $white;
+  cursor: pointer;
+}
+
+.field__input--message {
+  min-height: 15rem;
+  resize: vertical;
+
+  @media (min-width: $tablet) {
+    min-height: 8.25rem;
+  }
+
+  @media (min-width: $desktop) {
+    min-height: 6.5625rem;
+  }
+}
+
+.choices {
+  display: grid;
+  gap: 1rem;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: calc(0.75rem - 1px) calc(1.5rem - 1px);
+  border: 1px solid $grey-500;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+// Native controls restyled: a 19.5px ring and an 18px box inside 24px slots
+.choice__radio,
+.consent__checkbox {
+  flex-shrink: 0;
+  appearance: none;
+  margin: 0;
+  border: 1.5px solid $grey-500;
+  background: center / contain no-repeat;
+  cursor: pointer;
+}
+
+.choice__radio {
+  width: 1.21875rem;
+  height: 1.21875rem;
+  margin: 0.140625rem;
+  border-radius: 50%;
+}
+
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.consent__checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1875rem;
+  border-radius: 1.5px;
+}
+
+.form__submit {
+  padding: 1rem 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: $bold;
+  line-height: 1.5;
+  color: $white;
+  background-color: $green-600;
+  cursor: pointer;
+}

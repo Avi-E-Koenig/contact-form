@@ -1,0 +1,24 @@
+@use "tokens" as *;
+
+// 16px gutters on mobile, 39px on tablet, 736px wide on desktop
+.card {
+  width: min(46rem, 100% - 2rem);
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: $white;
+
+  @media (min-width: $tablet) {
+    width: min(46rem, 100% - 4.875rem);
+    margin-top: 8rem;
+    padding: 2.5rem;
+  }
+}
+
+.card__title {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: $bold;
+  line-height: 1;
+  letter-spacing: -1px;
+}

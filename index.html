@@ -1,52 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact form with accessible validation: every error is announced with its field, and the success message is announced too. A Frontend Mentor challenge solution."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Contact form</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/Karla-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./build/css/main.css" />
+    <script type="module" src="./build/js/main.js"></script>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | Contact form</title>
+  </head>
+  <body>
+    <main class="card">
+      <h1 class="card__title">Contact Us</h1>
 
-  Contact Us
+      <form class="form" id="contact-form" novalidate>
+        <div class="form__fields">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="first-name">
+                First Name <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="field__input"
+                type="text"
+                id="first-name"
+                name="firstName"
+                autocomplete="given-name"
+                required
+              />
+              <p class="field__error" id="first-name-error" hidden></p>
+            </div>
 
-  First Name
-  This field is required
+            <div class="field">
+              <label class="field__label" for="last-name">
+                Last Name <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="field__input"
+                type="text"
+                id="last-name"
+                name="lastName"
+                autocomplete="family-name"
+                required
+              />
+              <p class="field__error" id="last-name-error" hidden></p>
+            </div>
+          </div>
 
-  Last Name
-  This field is required
+          <div class="field">
+            <label class="field__label" for="email">
+              Email Address <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+            <p class="field__error" id="email-error" hidden></p>
+          </div>
 
-  Email Address
-  Please enter a valid email address
-  This field is required
+          <fieldset class="field field--group">
+            <legend class="field__label">
+              Query Type <span class="required" aria-hidden="true">*</span>
+            </legend>
+            <div class="choices">
+              <label class="choice">
+                <input
+                  class="choice__radio"
+                  type="radio"
+                  name="queryType"
+                  value="general"
+                  required
+                />
+                General Enquiry
+              </label>
+              <label class="choice">
+                <input
+                  class="choice__radio"
+                  type="radio"
+                  name="queryType"
+                  value="support"
+                />
+                Support Request
+              </label>
+            </div>
+            <p class="field__error" id="query-type-error" hidden></p>
+          </fieldset>
 
-  Query Type
-  General Enquiry
-  Support Request
-  Please select a query type
+          <div class="field">
+            <label class="field__label" for="message">
+              Message <span class="required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              class="field__input field__input--message"
+              id="message"
+              name="message"
+              required
+            ></textarea>
+            <p class="field__error" id="message-error" hidden></p>
+          </div>
+        </div>
 
-  Message
-  This field is required
+        <div class="field">
+          <label class="consent">
+            <input
+              class="consent__checkbox"
+              type="checkbox"
+              name="consent"
+              required
+            />
+            <span>
+              I consent to being contacted by the team
+              <span class="required" aria-hidden="true">*</span>
+            </span>
+          </label>
+          <p class="field__error" id="consent-error" hidden></p>
+        </div>
 
-  I consent to being contacted by the team
-  To submit this form, please consent to being contacted
+        <button class="form__submit" type="submit">Submit</button>
+      </form>
+    </main>
 
-  Submit
-
-  Message Sent!
-  Thanks for completing the form. We'll be in touch soon!
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <footer class="attribution">
+      <p>
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
+        >. Coded by <a href="https://github.com/Avi-E-Koenig">Avi Koenig</a>.
+      </p>
+    </footer>
+  </body>
 </html>

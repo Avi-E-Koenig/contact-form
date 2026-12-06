@@ -1,0 +1,42 @@
+@use "tokens" as *;
+
+@font-face {
+  font-family: "Karla";
+  src: url("../../assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: $grey-900;
+  background-color: $green-200;
+}
