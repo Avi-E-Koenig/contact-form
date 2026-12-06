@@ -18,6 +18,9 @@ function requireElement<T extends Element>(
 }
 
 const form = requireElement<HTMLFormElement>("#contact-form");
+const toast = requireElement<HTMLElement>("#success-toast");
+const TOAST_DURATION_MS = 5000;
+let toastTimer: number | undefined;
 
 // Each field's controls (one input, or the two radios) and its error element
 interface Field {
@@ -92,6 +95,19 @@ function handleSubmit(event: SubmitEvent): void {
   }
   form.reset();
   submittedOnce = false;
+  showToast();
+}
+
+// Hidden first, so a second success inside the 5 seconds is announced again
+function showToast(): void {
+  window.clearTimeout(toastTimer);
+  toast.hidden = true;
+  requestAnimationFrame(() => {
+    toast.hidden = false;
+  });
+  toastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, TOAST_DURATION_MS);
 }
 
 // After a failed submit, an error clears as soon as its field is fixed.

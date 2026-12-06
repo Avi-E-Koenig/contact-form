@@ -171,6 +171,23 @@
       </form>
     </main>
 
+    <!-- The status region is in the page from the start, so screen readers
+         announce the toast when it appears -->
+    <div class="toast-region" role="status">
+      <div class="toast" id="success-toast" hidden>
+        <p class="toast__title">
+          <img
+            src="./assets/images/icon-success-check.svg"
+            alt=""
+            width="20"
+            height="21"
+          />
+          Message Sent!
+        </p>
+        <p>Thanks for completing the form. We'll be in touch soon!</p>
+      </div>
+    </div>
+
     <footer class="attribution">
       <p>
         Challenge by
