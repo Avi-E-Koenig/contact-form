@@ -1,0 +1,7 @@
+@use "tokens" as *;
+
+// After _states so the red border wins over the green hover and focus
+// border. Radio cards keep their grey border, as in the Figma error frame.
+.field__input[aria-invalid="true"] {
+  border-color: $red;
+}

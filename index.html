@@ -45,7 +45,12 @@
                 autocomplete="given-name"
                 required
               />
-              <p class="field__error" id="first-name-error" hidden></p>
+              <p
+                class="field__error"
+                id="first-name-error"
+                data-error-for="firstName"
+                hidden
+              ></p>
             </div>
 
             <div class="field">
@@ -60,7 +65,12 @@
                 autocomplete="family-name"
                 required
               />
-              <p class="field__error" id="last-name-error" hidden></p>
+              <p
+                class="field__error"
+                id="last-name-error"
+                data-error-for="lastName"
+                hidden
+              ></p>
             </div>
           </div>
 
@@ -76,7 +86,12 @@
               autocomplete="email"
               required
             />
-            <p class="field__error" id="email-error" hidden></p>
+            <p
+              class="field__error"
+              id="email-error"
+              data-error-for="email"
+              hidden
+            ></p>
           </div>
 
           <fieldset class="field field--group">
@@ -104,7 +119,12 @@
                 Support Request
               </label>
             </div>
-            <p class="field__error" id="query-type-error" hidden></p>
+            <p
+              class="field__error"
+              id="query-type-error"
+              data-error-for="queryType"
+              hidden
+            ></p>
           </fieldset>
 
           <div class="field">
@@ -117,7 +137,12 @@
               name="message"
               required
             ></textarea>
-            <p class="field__error" id="message-error" hidden></p>
+            <p
+              class="field__error"
+              id="message-error"
+              data-error-for="message"
+              hidden
+            ></p>
           </div>
         </div>
 
@@ -134,7 +159,12 @@
               <span class="required" aria-hidden="true">*</span>
             </span>
           </label>
-          <p class="field__error" id="consent-error" hidden></p>
+          <p
+            class="field__error"
+            id="consent-error"
+            data-error-for="consent"
+            hidden
+          ></p>
         </div>
 
         <button class="form__submit" type="submit">Submit</button>

@@ -138,3 +138,11 @@
   background-color: $green-600;
   cursor: pointer;
 }
+
+.field__error {
+  color: $red;
+}
+
+.field--group .field__error {
+  margin-top: 1rem;
+}
