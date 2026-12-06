@@ -80,6 +80,7 @@ npm test
 - **The email has two messages:** "This field is required" when it is empty, and "Please enter a valid email address" when it is malformed.
 - **Added: a green focus ring** (5.06:1 on white) on every control. The design only turns a focused field's border green, which is easy to miss, and shows no focus style for the radios, the checkbox or the button. On the radios the ring goes round the whole card, because the radio inside is only 20px.
 - **The toast slides in** only when `prefers-reduced-motion` allows it.
+- **Text fields show a text cursor**, not the hand from the Figma hover frame, so they read as places to type. The hand stays on the radio cards, the checkbox and the button.
 
 ### Accessibility trade-offs
 
