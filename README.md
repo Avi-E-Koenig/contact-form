@@ -1,22 +1,32 @@
-# Frontend Mentor - Contact form
+# Frontend Mentor - Contact form solution
 
-![Design preview for the Contact form coding challenge](./design/desktop-preview.jpg)
+This is a solution to the [Contact form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/contact-form--G-hYlqKJj). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [Accessibility trade-offs](#accessibility-trade-offs)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Accessibility checks](#accessibility-checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+A contact form with names, email, a query type, a message and a consent checkbox. It checks every field on submit and ties each error to its field for screen readers. A valid submit shows a success toast, which screen readers announce too. Built as part of Frontend Mentor's Introduction to web accessibility path and checked against WCAG 2.2 AA.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this contact form and get it looking as close to the design as possible. Pay particular attention to making this form accessible. Building accessible forms is a key skill for front-end developers. So this is a perfect challenge to practice.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - Complete the form and see a success toast message upon successful submission
 - Receive form validation messages if:
@@ -27,87 +37,119 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The form at desktop width after an empty submit with a malformed email: every field shows its error in red](./screenshot.jpg)
 
-## Where to find everything
+<img src="./screenshot-mobile.jpg" alt="The form on a 375px phone with the 'Message Sent!' toast at the top" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [Contact form on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Repository URL: [github.com/Avi-E-Koenig/contact-form](https://github.com/Avi-E-Koenig/contact-form)
+- Live Site URL: [avi-e-koenig.github.io/contact-form](https://avi-e-koenig.github.io/contact-form/)
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+Colours, type, spacing and every state come from the Figma file: default, hover, focus and active, error, and success. Element positions were compared with the Figma frames at 375px, 768px and 1440px, including the error state and the toast, and match exactly.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- Semantic HTML5: a `<label for>` on every field, the query type radios in a `<fieldset>` with a `<legend>`, the right input `type` and `autocomplete` values, and `required`
+- Sass (modules and tokens)
+- TypeScript in strict mode, compiled to ES modules, with no framework and no validation library
+- `node:test` for the validation rules, run in CI before every deploy
+- The self-hosted Karla variable font from the starter files
+- GitHub Actions to build, test and deploy to GitHub Pages
 
-## Using AI coding assistants
+### Running it locally
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+The compiled CSS and JS go to `build/`. Browsers block ES modules on `file://`, so it needs a local server:
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```bash
+npm ci
+npm run build
+npm run serve
+npm test
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### Decisions the design left open
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+- **After a valid submit the form clears**, so it is ready for another message, and the toast hides after 5 seconds. The Figma success frame keeps the values behind the toast.
+- **Errors appear on submit, and clear as soon as the field is fixed.** A new error never appears while you type: an email half-typed is not "invalid" yet.
+- **The email has two messages:** "This field is required" when it is empty, and "Please enter a valid email address" when it is malformed.
+- **Added: a green focus ring** (5.06:1 on white) on every control. The design only turns a focused field's border green, which is easy to miss, and shows no focus style for the radios, the checkbox or the button. On the radios the ring goes round the whole card, because the radio inside is only 20px.
+- **The toast slides in** only when `prefers-reduced-motion` allows it.
 
-## Building your project
+### Accessibility trade-offs
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- **The `*` has no legend.** WAI's forms tutorial suggests explaining the asterisk once at the top of the form, but the design has no such line. Every field here is required, so the `*` never separates required from optional. Screen readers hear "required" from the `required` attribute, and the `*` is hidden from them with `aria-hidden`. An early submit shows "This field is required" next to each field. With visible labels and those messages, this meets WCAG 3.3.2 Labels or Instructions without adding a line the design doesn't have.
+- **Field and radio borders are 2.72:1**, under the 3:1 that WCAG 1.4.11 Non-text Contrast asks for UI boundaries. They are the design's grey-500 (#86A2A5); every label sits outside its field, and hover, focus, error and the selected radio all move to colours that pass (green 5.06:1, red 4.56:1).
+- **Errors are not `aria-live`.** On a failed submit, focus moves to the first field to fix, and the screen reader reads its label, "invalid" and its message together. The rest are read as you reach each field. Six live regions firing at once would talk over that.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### What I learned
 
-## Deploying your project
+**Tie the error to the field only while it shows.** Each invalid control gets `aria-invalid` and an `aria-describedby` link to its message. Both come off once it's fixed, so a valid field isn't described by an empty element:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```ts
+function showError(field: Field, message: string): void {
+  field.error.textContent = message;
+  field.error.hidden = false;
+  for (const control of field.controls) {
+    control.setAttribute("aria-invalid", "true");
+    control.setAttribute("aria-describedby", field.error.id);
+  }
+}
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The query type has two controls, so both radios carry the error.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**A lookup object of pure rules.** Each field maps to a rule that returns its message, or `""` when valid. An unchecked radio group or checkbox is missing from `FormData`, so a missing value is checked as `""`. With no DOM involved, `node:test` runs the rules directly:
 
-## Create a custom `README.md`
+```ts
+export const validations: Record<FieldName, Rule> = {
+  firstName: required,
+  lastName: required,
+  email: (value) =>
+    required(value) ||
+    (EMAIL_PATTERN.test(value.trim())
+      ? ""
+      : "Please enter a valid email address"),
+  queryType: (value) => (value ? "" : "Please select a query type"),
+  message: required,
+  consent: (value) =>
+    value ? "" : "To submit this form, please consent to being contacted",
+};
+```
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+**The live region has to exist before it speaks.** The toast sits inside a `role="status"` element that is in the HTML from the start. Showing the toast inside it gets announced; adding a new live region at that moment often isn't.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### What tripped me up
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- **Fieldsets and flex `gap`.** A `<legend>` doesn't take part in its fieldset's flex layout, so the query type group spaces its legend and error with margins instead.
+- **Figma's borders are inside the box.** The fields are 51px tall including a 1px border, so the padding is `calc(0.75rem - 1px)` to give that pixel back.
+- **200% text on a 320px phone.** The card insets, field padding and the radio size were in rem, so they doubled with the text and pushed the radio cards 62px off the screen. They are now px, like icons, which leaves the room to the text.
 
-## Submitting your solution
+### Accessibility checks
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- Every text colour in the design passes WCAG AA; the lowest is the red error text at 4.56:1. The one failing pair is the default border (see the trade-offs).
+- Keyboard only, in Chromium, Firefox and WebKit: six Tab stops in order (the radio group is one), arrow keys and Space pick a query type, Space ticks the consent box. An empty submit focuses the first field and shows all six errors. Fixing a field clears its error, and a valid submit shows the toast and clears the form.
+- axe-core (WCAG 2.2 A/AA and best practices) on the empty form, the error state at 375, 768 and 1440px, and the success toast: no violations.
+- A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text, with the errors showing: no overflow.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### Continued development
 
-## Sharing your solution
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
+- Let the toast stay while it has keyboard focus or the pointer over it, for people who need longer to read it.
 
-There are multiple places you can share your solution:
+### AI Collaboration
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- I chose the stack, keeping the design's border colour, clearing the form after success, the focus ring and leaving the `*` without a legend. Claude imported the Figma file, read the values from it, and drafted the markup, Sass, TypeScript, tests and this README.
+- Scripted checks compared the build with the Figma frames, ran the keyboard flow in three browser engines, ran axe-core on every state, and swept screen sizes, zoom and text size.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+## Author
 
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
