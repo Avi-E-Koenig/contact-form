@@ -1,0 +1,61 @@
+@use "tokens" as *;
+
+// Figma: hover and focus both turn the border green. Focus also gets a ring,
+// because the border change alone is subtle (user's decision).
+%focus-ring {
+  outline: 2px solid $green-600;
+  outline-offset: 3px;
+}
+
+.field__input:hover,
+.field__input:focus {
+  border-color: $green-600;
+}
+
+.field__input:focus-visible {
+  @extend %focus-ring;
+}
+
+.choice:hover {
+  border-color: $green-600;
+}
+
+.choice:has(:checked) {
+  border-color: $green-600;
+  background-color: $green-200;
+}
+
+// The ring goes on the whole card, the radio inside is only 20px
+.choice:has(:focus-visible) {
+  @extend %focus-ring;
+}
+
+.choice__radio:focus-visible {
+  outline: none;
+}
+
+.choice__radio:checked {
+  border: 0;
+  background-image: url("../../assets/images/icon-radio-selected.svg");
+}
+
+.consent__checkbox:hover {
+  border-color: $green-600;
+}
+
+.consent__checkbox:checked {
+  border: 0;
+  background-image: url("../../assets/images/icon-checkbox-check.svg");
+}
+
+.consent__checkbox:focus-visible {
+  @extend %focus-ring;
+}
+
+.form__submit:hover {
+  background-color: $green-600-hover;
+}
+
+.form__submit:focus-visible {
+  @extend %focus-ring;
+}
